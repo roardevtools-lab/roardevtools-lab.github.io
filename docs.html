@@ -1,1 +1,466 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documentation | ROAR DEV TOOLS</title><meta name="description" content="Code Foundry quick start, script generation guide, custom template workflow, and troubleshooting."><meta name="theme-color" content="#111113"><link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><img src="assets/brand-mark.svg" alt="ROAR DEV TOOLS logo" width="44" height="44"><span>ROAR <span class="muted">DEV TOOLS</span></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="code-foundry.html">Code Foundry</a><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">About & support</a></nav></div></header><main id="main"><section class="shell page-intro"><div class="eyebrow">CODE FOUNDRY / DOCUMENTATION</div><h1>From template<br>to <em>script.</em></h1><p class="lead">A practical guide to your first generation and your own reusable templates.</p></section><div class="shell docs-layout"><aside class="docs-nav" aria-label="Documentation sections"><a href="#installation">Installation</a><a href="#quick-start">Quick start</a><a href="#workspace">The workspace</a><a href="#user-templates">User templates</a><a href="#troubleshooting">Troubleshooting</a></aside><div class="docs-content"><section id="installation"><div class="eyebrow">01 / SETUP</div><h2>Installation & compatibility</h2><p>Import the Code Foundry package into your Unity project and allow Unity to finish importing and compiling. Open <strong>Tools › ROAR DEV TOOLS › Code Foundry</strong>.</p><p>Verified in <strong>Unity 2022.3 LTS</strong> and developed in <strong>Unity 6000.0.74f1</strong>. Code Foundry is an Editor tool; its generation workflow is separate from your game's rendering.</p><div class="note">The Asset Store release is coming soon. Installation instructions apply once you have obtained the package.</div></section><section id="quick-start"><div class="eyebrow">02 / FIRST GENERATION</div><h2>Your first script</h2><ol class="steps"><li><strong>Choose a template.</strong><p>Select a category and template, such as MonoBehaviour.</p></li><li><strong>Configure the variables.</strong><p>Enter a valid script name, such as PlayerController, and a namespace, such as Game.Player. Complete any other required fields.</p></li><li><strong>Set the output location.</strong><p>Choose a folder inside your project's Assets directory. Enable folder creation if needed.</p></li><li><strong>Review the live preview.</strong><p>Check the generated code before writing a file. Copy the preview if you want to use it separately.</p></li><li><strong>Generate.</strong><p>Click Generate in the header. Unity imports the new script. You can select or open the generated script using the output options.</p></li></ol></section><section id="workspace"><div class="eyebrow">03 / THE WORKSPACE</div><h2>Find, configure, preview</h2><p>The search field and category list narrow your template catalog. Selecting a template populates its configuration fields and code preview.</p><p>Drag the dividers to resize the three panels. Use <strong>Refresh</strong> after changing template files outside the tool. Use <strong>Manage</strong> to open your template library.</p><figure><img src="assets/editor.webp" alt="Code Foundry template catalog and configuration workspace" width="936" height="562" loading="lazy"></figure></section><section id="user-templates"><div class="eyebrow">04 / YOUR LIBRARY</div><h2>Create a reusable template</h2><ol class="steps"><li><strong>Open Manage.</strong><p>Click New to create a template, or select an existing template and click Duplicate.</p></li><li><strong>Define the template.</strong><p>Set its ID, display name, category, description, filename pattern, and variables.</p></li><li><strong>Write the template content.</strong><p>Insert variables using double-brace tokens such as <code>{{SCRIPT_NAME}}</code> and <code>{{NAMESPACE}}</code>. Declare the variables your content uses.</p></li><li><strong>Save and use it.</strong><p>Resolve validation messages, save the template, and refresh the main window if needed.</p></li></ol><div class="note">Built-in templates are read-only. Duplicate one to make a user-editable version.</div><h3>Where templates live</h3><p>The default user-template folder is <code>Assets/CodeFoundryUserTemplates</code>. Use <strong>Change Folder</strong> in the manager to select another supported folder. Keep your user templates separate from the package and include them in your project's version control.</p><h3>Editing and deletion</h3><p>Select a user template in Manage to edit, duplicate, or delete it. Keep a backup before deleting a template you may need again.</p></section><section id="troubleshooting"><div class="eyebrow">05 / HELP</div><h2>Troubleshooting</h2><details><summary>Why can't I generate a script?</summary><p>Complete required variables, use a valid C# name and namespace, and choose an output location inside Assets. Read the field validation and status messages.</p></details><details><summary>A file with this name already exists.</summary><p>Choose another script name or output folder. The generator protects existing files rather than silently replacing them.</p></details><details><summary>My new template isn't listed.</summary><p>Click Refresh. Confirm your user-template folder and check the template's metadata and content for validation errors.</p></details><details><summary>How do I report a problem?</summary><p>Email roardevtools@gmail.com with the tool version, exact Unity version, steps to reproduce, and relevant screenshots or Console messages.</p></details><a class="button secondary" href="mailto:roardevtools@gmail.com">Email support</a></section></div></div></main><footer><div class="shell footer-grid"><div><a class="brand" href="index.html">ROAR <span class="muted">DEV TOOLS</span></a><p>Unity tools, reusable systems, and templates.</p></div><div><a href="mailto:roardevtools@gmail.com">roardevtools@gmail.com</a><p>Independent tools for Unity developers.</p></div></div><div class="shell legal">© 2026 ROAR DEV TOOLS. Not affiliated with or endorsed by Unity Technologies.</div></footer></body></html>
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation: Prefab Override Doctor | ROAR DEV TOOLS</title>
+  <meta name="description" content="Prefab Override Doctor documentation: requirements, quick start, findings reference, impact preview, reviewed repairs, project audit, rules, Build Guard, CI exit codes, FAQ and known limitations.">
+  <link rel="canonical" href="https://roardevtools-lab.github.io/docs.html">
+  <meta name="theme-color" content="#06070b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ROAR DEV TOOLS">
+  <meta property="og:title" content="Prefab Override Doctor documentation">
+  <meta property="og:description" content="From your first scan to a CI audit: everything you need to understand and repair prefab overrides in Unity.">
+  <meta property="og:url" content="https://roardevtools-lab.github.io/docs.html">
+  <meta property="og:image" content="https://roardevtools-lab.github.io/assets/social/og-1200x630.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/brand/roar-mark-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/brand/roar-mark-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/roar-mark-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="ROAR DEV TOOLS home">
+        <img src="assets/brand/roar-mark-96.png" alt="" width="34" height="34">
+        <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Product</a>
+        <a href="index.html#workflow">Features</a>
+        <a href="docs.html" aria-current="page">Documentation</a>
+        <a href="support.html">Support</a>
+        <a class="btn btn-primary btn-sm" href="index.html#demo">Watch the demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="breadcrumb">
+          <img src="assets/brand/pod-icon-160.webp" alt="" width="28" height="28">
+          <a href="index.html">Prefab Override Doctor</a><span aria-hidden="true">/</span><span>Documentation</span>
+        </p>
+        <h1>Documentation</h1>
+        <p class="lede">Everything you need to scan, understand and repair prefab overrides, from your first scan to an audit on your build server.</p>
+        <div class="page-meta">
+          <span class="tag tag-blue">Unity 2022.3.62f3+ and Unity 6</span>
+          <span class="tag tag-blue">Editor-only</span>
+          <span class="tag tag-blue">5-minute quick start</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell docs-layout">
+      <aside class="docs-toc" data-toc aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <nav>
+            <p class="toc-label">Get started</p>
+            <a href="#requirements">Requirements</a>
+            <a href="#menu">Opening the tool</a>
+            <a href="#quick-start">Quick start</a>
+            <p class="toc-label">Using the tool</p>
+            <a href="#selection-doctor">Selection Doctor</a>
+            <a href="#findings">Findings reference</a>
+            <a href="#impact-preview">Impact preview</a>
+            <a href="#repairs">Reviewed repairs</a>
+            <p class="toc-label">Teams and automation</p>
+            <a href="#project-audit">Project audit</a>
+            <a href="#rules">Rules and intent</a>
+            <a href="#reports">Reports</a>
+            <a href="#build-guard">Build Guard</a>
+            <a href="#ci">CI and batch mode</a>
+            <p class="toc-label">Reference</p>
+            <a href="#data">Data and privacy</a>
+            <a href="#uninstall">Uninstall</a>
+            <a href="#faq">FAQ and troubleshooting</a>
+            <a href="#limitations">Known limitations</a>
+            <a href="#support">Support</a>
+          </nav>
+        </details>
+      </aside>
+
+      <article class="doc">
+
+        <section id="requirements">
+          <p class="eyebrow">Get started</p>
+          <h2>Requirements</h2>
+          <p>In a project with prefab variants and nested prefabs, it is hard to tell which level owns a value, why an override exists and what will break if you apply or revert it. Prefab Override Doctor answers those questions inside the Editor.</p>
+          <ul>
+            <li>Unity <b>2022.3.62f3</b> or newer, including Unity 6. Tested on 2022.3.62f3, 6000.0.74f1 and 6000.3.23f1.</li>
+            <li>Windows Editor, with Built-in Render Pipeline and URP projects.</li>
+            <li>No package dependencies, no account and no internet connection.</li>
+          </ul>
+          <p>The tool is Editor-only. Nothing is added to your player builds.</p>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p>Prefab Override Doctor is coming soon to the Unity Asset Store. This guide describes the release package.</p>
+          </div>
+        </section>
+
+        <section id="menu">
+          <p class="eyebrow">Get started</p>
+          <h2>Opening the tool</h2>
+          <p>Everything lives under one menu:</p>
+          <p class="menu-path">Tools <span class="sep">›</span> RoarDevTools <span class="sep">›</span> Prefab Override Doctor</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Menu item</th><th>What it is for</th></tr></thead>
+              <tbody>
+                <tr><td>Open Doctor Window</td><td>Scan the current selection and inspect its overrides.</td></tr>
+                <tr><td>Project Audit</td><td>Scan folders, scenes, all prefabs or the whole project.</td></tr>
+                <tr><td>Repair Plan</td><td>Review, validate and apply staged repairs.</td></tr>
+                <tr><td>Rules and Intent</td><td>Rule profiles, intent annotations and suppressions.</td></tr>
+                <tr><td>Build Guard</td><td>Warn about or block player builds when the audit finds problems.</td></tr>
+                <tr><td>Preferences</td><td>Your personal settings.</td></tr>
+                <tr><td>Sample Walkthrough</td><td>Create the seven-case sample and jump to each case.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You can also right-click a GameObject and choose <span class="ui">Diagnose Prefab Overrides</span>.</p>
+        </section>
+
+        <section id="quick-start">
+          <p class="eyebrow">Get started</p>
+          <h2>Quick start with the included sample</h2>
+          <ol class="steps">
+            <li>
+              <strong>Open the sample.</strong>
+              <p>Choose <span class="ui">Tools › RoarDevTools › Prefab Override Doctor › Sample Walkthrough</span>, then <span class="ui">Create fresh isolated sample copy</span>. This creates <code>Assets/PrefabDoctorSample</code> with a base prefab, a variant, a nested prefab and a demo scene. Your own scenes are not saved or closed. UPM users can also import <span class="ui">Seven-case prefab family</span> from the package's <span class="ui">Samples</span> tab.</p>
+            </li>
+            <li>
+              <strong>Pick a case.</strong>
+              <p>The sample window lists seven cases. Click <span class="ui">2. Variant</span>. The variant is selected and the main Prefab Override Doctor window opens.</p>
+            </li>
+            <li>
+              <strong>Scan.</strong>
+              <p>Click <span class="ui">Scan</span>. Select the <code>size.x</code> override row. <span class="ui">Value provenance</span> shows that the variant owns <code>3</code> while its base holds <code>2</code>, and the topology shows the full source chain.</p>
+            </li>
+            <li>
+              <strong>Find a problem.</strong>
+              <p>Click <span class="ui">6. Masking override</span> and scan again. The local value <code>5</code> hides the source value <code>3</code>, and <span class="ui">Findings</span> reports <b>POD003</b> with the evidence. Try <span class="ui">5. Redundant override</span> to see <b>POD001</b>: an override that matches its source and can be removed safely.</p>
+            </li>
+            <li>
+              <strong>Preview and repair.</strong>
+              <p>On the redundant override, choose <span class="ui">Preview impact</span> to see what a change would affect. Then stage the cleanup, open <span class="ui">Review plan</span>, click <span class="ui">Validate and forecast</span> and <span class="ui">Apply reviewed plan</span>. Undo with <kbd>Ctrl+Z</kbd> if you want to try again.</p>
+            </li>
+          </ol>
+          <p>That is the core loop: <b>scan, understand, preview, repair.</b> Case <span class="ui">7. Repeated override</span> shows the same value set on three instances and suggests promoting it to a new variant.</p>
+        </section>
+
+        <section id="selection-doctor">
+          <p class="eyebrow">Using the tool</p>
+          <h2>Selection Doctor and value provenance</h2>
+          <p>Select a prefab asset, a variant, an instance or the open Prefab Mode stage and scan it. You get every override with its owner, the effective and source values, and the full variant and nesting topology.</p>
+          <p><span class="ui">Value provenance</span> shows exactly which prefab level sets a value and which levels it hides. The topology keeps two relationships apart: what a prefab is made from (its source ancestry) and what it contains (nested prefabs).</p>
+          <figure>
+            <div class="window">
+              <img src="assets/shots/01-who-owns-this-value-1920.webp" srcset="assets/shots/01-who-owns-this-value-1080.webp 1080w, assets/shots/01-who-owns-this-value-1920.webp 1920w" sizes="(min-width: 1248px) 780px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
+                   alt="The main window with the masking size.x override selected. Value provenance lists Base.prefab with 2, Variant.prefab with 3 and the scene instance with 5.">
+            </div>
+            <figcaption>Case 6: the scene instance owns the 5 and hides the variant's 3.</figcaption>
+          </figure>
+        </section>
+
+        <section id="findings">
+          <p class="eyebrow">Using the tool</p>
+          <h2>Findings reference</h2>
+          <p>Built-in rules explain what is wrong and why. Every finding comes with the evidence behind it, and rule profiles let your team set each one's severity.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Finding</th></tr></thead>
+              <tbody>
+                <tr><td><span class="chip">POD001</span> <span class="chip">POD002</span></td><td>Redundant override (matches its source)</td></tr>
+                <tr><td><span class="chip">POD003</span></td><td>Masking override (hides a different source value)</td></tr>
+                <tr><td><span class="chip">POD004</span></td><td>Override violates the allowed ownership policy</td></tr>
+                <tr><td><span class="chip">POD005</span></td><td>Removed component is still required by a sibling</td></tr>
+                <tr><td><span class="chip">POD006</span> <span class="chip">POD007</span></td><td>Same added component or value repeated across instances</td></tr>
+                <tr><td><span class="chip">POD008</span></td><td>Nesting depth or structural policy exceeded</td></tr>
+                <tr><td><span class="chip">POD009</span></td><td>Missing prefab source or broken connection</td></tr>
+                <tr><td><span class="chip">POD010</span></td><td>Override owner is read-only (for example, a package or model asset)</td></tr>
+                <tr><td><span class="chip">POD011</span></td><td>Override conflicts with its intent annotation</td></tr>
+                <tr><td><span class="chip">POD012</span></td><td>Proposed Apply would also change out-of-scope instances</td></tr>
+                <tr><td><span class="chip">POD013</span></td><td>Property path no longer resolves</td></tr>
+                <tr><td><span class="chip">POD014</span></td><td>Override budget exceeded</td></tr>
+                <tr><td><span class="chip">POD015</span></td><td>Override has no reviewed intent</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p>A masking override (POD003) shows that the current values differ. It does not prove the source changed at a particular time.</p>
+          </div>
+        </section>
+
+        <section id="impact-preview">
+          <p class="eyebrow">Using the tool</p>
+          <h2>Impact preview</h2>
+          <p>Before you apply, revert or move a value, choose <span class="ui">Preview impact</span> on a finding. Pick the proposed operation, the source asset and the comparison scope, then click <span class="ui">Calculate forecast</span>.</p>
+          <p>The forecast shows the overall impact, the dependent prefabs, the scene instances it reaches and any instances outside your chosen scope, with the full evidence underneath. When the tool could not see everything, such as closed scenes that were not indexed, the result says <i>Partial</i> or <i>Unknown</i> instead of guessing.</p>
+          <figure>
+            <div class="window">
+              <img src="assets/shots/04-preview-impact-1920.webp" srcset="assets/shots/04-preview-impact-1080.webp 1080w, assets/shots/04-preview-impact-1920.webp 1920w" sizes="(min-width: 1248px) 780px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
+                   alt="The Impact Preview window with a forecast of broad impact, dependent prefabs, scene instances and instances outside the chosen scope.">
+            </div>
+            <figcaption>Preview only. Nothing is changed in this window.</figcaption>
+          </figure>
+        </section>
+
+        <section id="repairs">
+          <p class="eyebrow">Using the tool</p>
+          <h2>Reviewed repairs</h2>
+          <p>You can remove redundant overrides, revert a property, component or object, apply to the immediate source or a further ancestor, move an override up or down the variant chain, or create a variant from repeated overrides.</p>
+          <p>Every repair is staged, validated against fresh data, previewed, then applied with Undo support and a verification journal:</p>
+          <ol class="steps">
+            <li><strong>Stage</strong><p>Choose an action in the details pane and click <span class="ui">Stage selected action</span>. Staging changes nothing.</p></li>
+            <li><strong>Validate</strong><p>Open <span class="ui">Review plan</span> and click <span class="ui">Validate and forecast</span>.</p></li>
+            <li><strong>Review</strong><p>Check the before and after values, the impact and the safety checks, then confirm that you reviewed the plan.</p></li>
+            <li><strong>Apply</strong><p>Click <span class="ui">Apply reviewed plan</span>. The affected prefabs are rescanned and verified. Scene changes stay unsaved for you to review.</p></li>
+          </ol>
+          <div class="callout warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <p>Repair recovery data is tied to the current Editor session. Use Undo or recovery before you close the Editor.</p>
+          </div>
+          <figure>
+            <div class="window">
+              <img src="assets/shots/05-reviewed-repairs-1920.webp" srcset="assets/shots/05-reviewed-repairs-1080.webp 1080w, assets/shots/05-reviewed-repairs-1920.webp 1920w" sizes="(min-width: 1248px) 780px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
+                   alt="The Repair Plan window at the Review step, with a staged cleanup action and its safety checks.">
+            </div>
+            <figcaption>The Repair Plan walks every change through Stage, Validate, Review and Apply.</figcaption>
+          </figure>
+        </section>
+
+        <section id="project-audit">
+          <p class="eyebrow">Teams and automation</p>
+          <h2>Project audit</h2>
+          <p><span class="ui">Tools › RoarDevTools › Prefab Override Doctor › Project Audit</span> scans a selection, the current Prefab Mode stage, open scenes, folders, all prefab assets or the whole project.</p>
+          <p>Closed scenes are only read when you turn that option on. Results are cached, so later scans only re-read what changed.</p>
+          <figure>
+            <div class="window">
+              <img src="assets/shots/07-project-audit-1920.webp" srcset="assets/shots/07-project-audit-1080.webp 1080w, assets/shots/07-project-audit-1920.webp 1920w" sizes="(min-width: 1248px) 780px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
+                   alt="The Project Audit window listing scanned assets with their finding counts, and the findings for Demo.unity.">
+            </div>
+          </figure>
+        </section>
+
+        <section id="rules">
+          <p class="eyebrow">Teams and automation</p>
+          <h2>Rules and intent</h2>
+          <p><span class="ui">Tools › RoarDevTools › Prefab Override Doctor › Rules and Intent</span> lets your team decide what counts as a problem. Only Editor metadata changes in this window. Prefab and scene values are never edited.</p>
+          <h3>Rule profiles</h3>
+          <p>Set severities, allowed owners, nesting depth and override budgets, and assign profiles to folders.</p>
+          <h3>Intent annotations</h3>
+          <p>Mark an override as <i>Intentional</i>, <i>Temporary</i>, <i>Local to scene</i> and so on, so reviewed overrides stop showing up as problems.</p>
+          <h3>Suppressions</h3>
+          <p>Silence a specific finding, with the reason kept in the report.</p>
+          <h3>Custom rules</h3>
+          <p>Add your own Editor-only rules. See <code>Samples/CustomRule</code> (the <span class="ui">Custom rule example</span> sample in UPM) and add <code>RoarDevTools.PrefabOverrideDoctor.Samples.ReviewedTriggerRule</code> to a profile's custom rule types.</p>
+          <figure>
+            <div class="window">
+              <img src="assets/shots/08-rules-and-build-guard-1920.webp" srcset="assets/shots/08-rules-and-build-guard-1080.webp 1080w, assets/shots/08-rules-and-build-guard-1920.webp 1920w" sizes="(min-width: 1248px) 780px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
+                   alt="The Rules and Intent window next to the Build Guard window and the CI command with its exit codes.">
+            </div>
+            <figcaption>Rules and Intent (left) and Build Guard (right).</figcaption>
+          </figure>
+        </section>
+
+        <section id="reports">
+          <p class="eyebrow">Teams and automation</p>
+          <h2>Reports</h2>
+          <p>In an audit, choose <span class="ui">Export captured audit</span> and enter a project-relative path. The file extension picks the format: <code>.json</code>, <code>.csv</code> or <code>.xml</code> (JUnit).</p>
+          <div class="callout warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <p>Reports can contain project paths and values, so review them before you share them.</p>
+          </div>
+        </section>
+
+        <section id="build-guard">
+          <p class="eyebrow">Teams and automation</p>
+          <h2>Build Guard</h2>
+          <p><span class="ui">Tools › RoarDevTools › Prefab Override Doctor › Build Guard</span> can warn about or block a player build when the audit finds problems.</p>
+          <p>It is off until you turn it on and save. When it is on, it audits project prefabs and saved scenes before each build and writes a report. It never saves scenes or applies repairs. <i>Warn</i> never blocks a build. The blocking modes also stop on configuration or scan failures.</p>
+        </section>
+
+        <section id="ci">
+          <p class="eyebrow">Teams and automation</p>
+          <h2>CI and batch mode</h2>
+          <p>Run an audit from your build server with the Unity command line:</p>
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span>Command line</span>
+              <button class="copy-btn" type="button" data-copy="docs-ci-cmd" data-copy-text="Unity -batchmode -quit -projectPath &lt;project&gt; -executeMethod RoarDevTools.PrefabOverrideDoctor.Cli.RunAudit -podReport Results/prefab-overrides.json -podFailOn Error">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>
+              </button>
+            </div>
+<pre id="docs-ci-cmd"><code><span class="t-cmd">Unity</span> <span class="t-flag">-batchmode -quit -projectPath</span> <span class="t-val">&lt;project&gt;</span>
+  <span class="t-flag">-executeMethod</span> RoarDevTools.PrefabOverrideDoctor.Cli.RunAudit
+  <span class="t-flag">-podReport</span> <span class="t-val">Results/prefab-overrides.json</span>
+  <span class="t-flag">-podFailOn</span> <span class="t-val">Error</span></code></pre>
+          </div>
+          <h3>Arguments</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Argument</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>-podReport &lt;path&gt;</code></td><td>Project-relative report path. The extension picks JSON, CSV or JUnit XML.</td></tr>
+                <tr><td><code>-podFailOn &lt;level&gt;</code></td><td>Lowest severity that fails the run: <code>Suggestion</code>, <code>Info</code>, <code>Warning</code>, <code>Error</code> or <code>Blocker</code>.</td></tr>
+                <tr><td><code>-podProfile &lt;asset&gt;</code></td><td>Optional rule profile, for example <code>Assets/Settings/PrefabRules.asset</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Exit codes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>0</code></td><td>Passed: no unsuppressed findings at or above the threshold.</td></tr>
+                <tr><td><code>1</code></td><td>Failed: findings at or above the threshold.</td></tr>
+                <tr><td><code>2</code></td><td>Configuration or report output error.</td></tr>
+                <tr><td><code>3</code></td><td>Scan incomplete or failed.</td></tr>
+                <tr><td><code>4</code></td><td>Unsupported environment, for example the Editor was still compiling.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The command line never applies repairs.</p>
+        </section>
+
+        <section id="data">
+          <p class="eyebrow">Reference</p>
+          <h2>Data and privacy</h2>
+          <p>Everything stays in your project. There is no account and no telemetry.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Location</th></tr></thead>
+              <tbody>
+                <tr><td>Shared team settings</td><td><code>ProjectSettings/RoarDevTools/PrefabOverrideDoctor.json</code></td></tr>
+                <tr><td>Personal preferences</td><td><code>UserSettings/RoarDevTools/PrefabOverrideDoctor.json</code></td></tr>
+                <tr><td>Rule profiles and intent</td><td>Assets you create, wherever you save them</td></tr>
+                <tr><td>Cache and repair recovery data</td><td><code>Library/RoarDevTools/PrefabOverrideDoctor</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="uninstall">
+          <p class="eyebrow">Reference</p>
+          <h2>Uninstall</h2>
+          <ol class="steps">
+            <li><strong>Turn off the Build Guard</strong><p>So no build tries to run the audit while you remove the package.</p></li>
+            <li><strong>Close the tool windows</strong><p>And remove any custom rules that reference the package.</p></li>
+            <li><strong>Delete the package</strong><p>Delete <code>Assets/RoarDevTools/PrefabOverrideDoctor</code>, or remove the package in Package Manager.</p></li>
+            <li><strong>Clean up, if you want</strong><p>Delete the settings files and your profile and intent assets if you no longer need them.</p></li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <p class="eyebrow">Reference</p>
+          <h2>FAQ and troubleshooting</h2>
+          <div class="faq">
+            <details>
+              <summary>Does it change my prefabs when I scan?</summary>
+              <div><p>No. Scanning, auditing, impact preview and CI are read-only. Only <span class="ui">Apply reviewed plan</span> changes anything, and scene changes stay unsaved for you to review.</p></div>
+            </details>
+            <details>
+              <summary>Why is the Apply button disabled?</summary>
+              <div><p>The plan is out of date: the content, the selection, Undo history or Play Mode changed after you validated. Click <span class="ui">Validate and forecast</span> again.</p></div>
+            </details>
+            <details>
+              <summary>A result says Partial or Unknown.</summary>
+              <div><p>The tool could not see everything, for example closed scenes that were not indexed. Turn on closed-scene indexing in the audit and scan again.</p></div>
+            </details>
+            <details>
+              <summary>Why can't I repair an override in a package or model asset?</summary>
+              <div><p>Those assets are read-only in Unity. They are reported as <b>POD010</b> and can be inspected but not repaired.</p></div>
+            </details>
+            <details>
+              <summary>The sample window says no sample was found.</summary>
+              <div><p>Click <span class="ui">Create fresh isolated sample copy</span>, or import the sample from Package Manager (UPM). Leave Prefab Mode and Play Mode first.</p></div>
+            </details>
+            <details>
+              <summary>CI exits with code 2.</summary>
+              <div><p>Check the <code>-podProfile</code> path (it must be an <code>.asset</code> under <code>Assets/</code> or <code>Packages/</code>) and that the report folder can be written.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section id="limitations">
+          <p class="eyebrow">Reference</p>
+          <h2>Known limitations</h2>
+          <ul>
+            <li>Tested on Windows with the Built-in Render Pipeline and URP. HDRP, macOS, Linux and the Light Editor theme have not been tested yet.</li>
+            <li>Some cases are refused rather than guessed: ambiguous object identities, managed-reference graphs and some object-reference changes. The tool tells you why.</li>
+            <li>Repair recovery data is tied to the current Editor session. Use Undo or recovery before closing the Editor.</li>
+            <li>A masking override shows that the current values differ. It does not prove the source changed at a particular time.</li>
+          </ul>
+        </section>
+
+        <section id="support">
+          <p class="eyebrow">Reference</p>
+          <h2>Support</h2>
+          <p>Email <a class="text-link" href="mailto:roardevtools@gmail.com?subject=Prefab%20Override%20Doctor%20support">roardevtools@gmail.com</a> with your Unity version, the steps you took and, if possible, an exported audit report.</p>
+          <div class="doc-next">
+            <a href="support.html"><span>Need a hand?</span><b>Contact support</b></a>
+            <a href="index.html#demo"><span>See it in action</span><b>Watch the 82-second demo</b></a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="ROAR DEV TOOLS home">
+          <img src="assets/brand/roar-mark-96.png" alt="" width="34" height="34" loading="lazy">
+          <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
+        </a>
+        <p>Independent Unity Editor tools. Makers of Prefab Override Doctor.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#workflow">Features</a></li>
+          <li><a href="index.html#demo">Demo video</a></li>
+          <li><a href="index.html#requirements">Requirements</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="docs.html#quick-start">Quick start</a></li>
+          <li><a href="docs.html#findings">Findings reference</a></li>
+          <li><a href="docs.html#ci">CI and batch mode</a></li>
+          <li><a href="docs.html#faq">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="support.html#about">About us</a></li>
+          <li><a href="mailto:roardevtools@gmail.com">roardevtools@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="shell legal">
+      <span>© 2026 ROAR DEV TOOLS</span>
+      <span>Unity is a trademark or registered trademark of Unity Technologies. Not affiliated with or endorsed by Unity Technologies.</span>
+    </div>
+  </footer>
+</body>
+</html>
