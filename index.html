@@ -3,50 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prefab Override Doctor for Unity | ROAR DEV TOOLS</title>
-  <meta name="description" content="See who owns every prefab override, why it is there and what a change will break, then fix it with a reviewed, undoable repair. An Editor-only tool for Unity 2022.3 and Unity 6.">
+  <title>ROAR DEV TOOLS | Unity Editor tools that show their work</title>
+  <meta name="description" content="ROAR DEV TOOLS builds focused Unity Editor extensions that explain what they find, preview every change and keep your project on your machine. Meet Prefab Override Doctor.">
   <link rel="canonical" href="https://roardevtools-lab.github.io/">
   <meta name="theme-color" content="#06070b">
   <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ROAR DEV TOOLS">
-  <meta property="og:title" content="Prefab Override Doctor for Unity">
-  <meta property="og:description" content="See who owns every prefab override, why it is there and what a change will break, then fix it with a reviewed, undoable repair.">
+  <meta property="og:title" content="ROAR DEV TOOLS: Unity Editor tools that show their work">
+  <meta property="og:description" content="Focused Unity Editor extensions that explain what they find, preview every change and keep your project on your machine.">
   <meta property="og:url" content="https://roardevtools-lab.github.io/">
   <meta property="og:image" content="https://roardevtools-lab.github.io/assets/social/og-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Prefab Override Doctor: see who owns every override, why it is there, and what a fix will break.">
+  <meta property="og:image:alt" content="ROAR DEV TOOLS: Unity Editor tools that show their work.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/brand/roar-mark-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/brand/roar-mark-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="assets/brand/roar-mark-180.png">
-  <link rel="preload" as="image" href="assets/shots/01-who-owns-this-value-1920.webp" imagesrcset="assets/shots/01-who-owns-this-value-1080.webp 1080w, assets/shots/01-who-owns-this-value-1920.webp 1920w" imagesizes="(min-width: 1248px) 1200px, calc(100vw - 32px)">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/assets/brand/roar-mark-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/brand/roar-mark-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/roar-mark-180.png">
+  <link rel="stylesheet" href="/style.css">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script src="site.js" defer></script>
+  <script src="/site.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Prefab Override Doctor",
-    "applicationCategory": "DeveloperApplication",
-    "applicationSubCategory": "Unity Editor extension",
-    "operatingSystem": "Windows",
-    "softwareRequirements": "Unity 2022.3.62f3 or newer, including Unity 6",
-    "description": "See who owns every prefab override, why it is there and what a change will break, then fix it with a reviewed, undoable repair.",
-    "image": "https://roardevtools-lab.github.io/assets/social/og-1200x630.jpg",
-    "url": "https://roardevtools-lab.github.io/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "ROAR DEV TOOLS",
-      "url": "https://roardevtools-lab.github.io/",
-      "email": "roardevtools@gmail.com",
-      "logo": "https://roardevtools-lab.github.io/assets/brand/roar-mark-192.png"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://roardevtools-lab.github.io/#org",
+        "name": "ROAR DEV TOOLS",
+        "url": "https://roardevtools-lab.github.io/",
+        "email": "roardevtools@gmail.com",
+        "logo": "https://roardevtools-lab.github.io/assets/brand/roar-mark-192.png"
+      },
+      {
+        "@type": "WebSite",
+        "name": "ROAR DEV TOOLS",
+        "url": "https://roardevtools-lab.github.io/",
+        "publisher": { "@id": "https://roardevtools-lab.github.io/#org" }
+      }
+    ]
   }
   </script>
 </head>
@@ -55,19 +54,18 @@
 
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="ROAR DEV TOOLS home">
-        <img src="assets/brand/roar-mark-96.png" alt="" width="34" height="34">
+      <a class="brand" href="/" aria-label="ROAR DEV TOOLS home">
+        <img src="/assets/brand/roar-mark-96.png" alt="" width="34" height="34">
         <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Product</a>
-        <a href="index.html#workflow">Features</a>
-        <a href="docs.html">Documentation</a>
-        <a href="support.html">Support</a>
-        <a class="btn btn-primary btn-sm" href="index.html#demo">Watch the demo</a>
+        <a href="/tools/">Tools</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/about.html">About</a>
+        <a class="btn btn-primary btn-sm" href="/support.html">Support</a>
       </nav>
     </div>
   </header>
@@ -76,519 +74,224 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="shell hero-grid">
+      <div class="shell hero-grid even">
         <div class="hero-copy">
-          <p class="pill"><span class="pill-tag">Coming soon</span>Unity Asset Store · Editor extension</p>
-          <h1>Why is this value <span class="hero-five">5</span>?</h1>
-          <p class="lede"><strong>Prefab Override Doctor</strong> shows who owns every prefab override, why it is there and what a change will break. Then it fixes it with a reviewed repair you can undo.</p>
+          <a class="pill" href="/tools/prefab-override-doctor/"><span class="pill-tag">New</span>Prefab Override Doctor is coming soon</a>
+          <h1>Unity tools that <span class="grad-text">show their work.</span></h1>
+          <p class="lede">ROAR DEV TOOLS builds focused extensions for the Unity Editor. Each one explains what it finds, shows you a change before it happens, and keeps your project on your machine.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#demo">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              Watch the 82-second demo
-            </a>
-            <a class="btn btn-ghost" href="docs.html#quick-start">Read the quick start</a>
+            <a class="btn btn-primary" href="/tools/">Explore the tools</a>
+            <a class="btn btn-ghost" href="/about.html">How we build them</a>
           </div>
           <ul class="hero-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unity 2022.3 LTS and Unity 6</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Editor-only</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Offline, no account</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built into the Editor</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing added to your builds</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No accounts, no telemetry</li>
           </ul>
         </div>
 
         <div class="hero-visual">
-          <figure class="prov" aria-labelledby="prov-title">
-            <figcaption class="prov-head"><span id="prov-title">Value provenance</span><span class="prov-prop">BoxCollider / m_Size.x</span></figcaption>
-            <ol class="prov-chain">
-              <li class="prov-row is-source">
-                <span class="prov-node" aria-hidden="true"></span>
-                <span class="prov-asset">Base.prefab<small>Base prefab</small></span>
-                <span class="prov-val">2</span>
-                <span class="tag tag-source">Source</span>
-              </li>
-              <li class="prov-row is-override">
-                <span class="prov-node" aria-hidden="true"></span>
-                <span class="prov-asset">Variant.prefab<small>Prefab variant</small></span>
-                <span class="prov-val">3</span>
-                <span class="tag tag-override">Override</span>
-              </li>
-              <li class="prov-row is-override is-effective">
-                <span class="prov-node" aria-hidden="true"></span>
-                <span class="prov-asset">Demo.unity › Variant<small>Scene instance · effective value</small></span>
-                <span class="prov-val">5</span>
-                <span class="tag tag-override">Override</span>
-              </li>
-            </ol>
-            <div class="prov-finding">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-              <span class="chip">POD003</span>
-              <span>Override currently masks its source</span>
-            </div>
-            <p class="prov-foot">The scene instance owns the 5. It hides the 3 set by Variant.prefab.</p>
-          </figure>
-
-          <div class="float-row" aria-hidden="true">
-            <div class="float-card float-health">
-              <span class="health-num">90</span>
-              <span><b>Prefab health</b>1 warning<span class="health-bar"><i></i></span></span>
-            </div>
-            <div class="float-card float-impact">
-              <span class="impact-num">8+</span>
-              <span><b>Impact preview</b>scene instances reached</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product screenshot -->
-    <section class="showcase" aria-label="Product screenshot">
-      <div class="shell">
-        <div class="window">
-          <div class="window-bar" aria-hidden="true">
-            <span class="window-dots"><i></i><i></i><i></i></span>
-            <span class="window-title">Prefab Override Doctor · Unity Editor</span>
-          </div>
-          <img src="assets/shots/01-who-owns-this-value-1920.webp"
-               srcset="assets/shots/01-who-owns-this-value-1080.webp 1080w, assets/shots/01-who-owns-this-value-1920.webp 1920w"
-               sizes="(min-width: 1248px) 1200px, calc(100vw - 32px)"
-               width="1920" height="960" fetchpriority="high"
-               alt="The Prefab Override Doctor window. The topology is on the left, the overrides table is in the middle with the masking size.x override selected, and the POD003 finding and value provenance are on the right.">
-        </div>
-        <p class="showcase-caption">The real tool on the included sample. Scan a selection, pick a row, see who owns the value.</p>
-      </div>
-    </section>
-
-    <!-- Problem -->
-    <section class="section" id="why">
-      <div class="shell">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">The problem</p>
-          <h2>Unity tells you a value is overridden. <span class="grad-text">Not the rest.</span></h2>
-          <p>Once a project has prefab variants, nested prefabs and scene instances, three questions start eating hours. Prefab Override Doctor answers them inside the Editor.</p>
-        </div>
-        <div class="questions">
-          <article class="card question" data-reveal>
-            <span class="question-num">01</span>
-            <h3>Which level owns this value?</h3>
-            <p>The base prefab, a variant, a nested prefab or the scene instance? The override dropdown doesn't say.</p>
-            <p class="answer"><b>Value provenance</b> follows the value through every level and shows which ones it hides.</p>
-          </article>
-          <article class="card question" data-reveal="80">
-            <span class="question-num">02</span>
-            <h3>Is this override still doing anything?</h3>
-            <p>Some overrides match their source and do nothing. Others quietly hide a value you thought you had changed.</p>
-            <p class="answer"><b>15 built-in findings</b> flag redundant and masking overrides and show the evidence.</p>
-          </article>
-          <article class="card question" data-reveal="160">
-            <span class="question-num">03</span>
-            <h3>What will a fix break?</h3>
-            <p>Apply, revert or move a value, and the change can reach prefabs and scenes you don't have open.</p>
-            <p class="answer"><b>Impact preview</b> lists the prefabs and scene instances a change reaches before you make it.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workflow -->
-    <section class="section" id="workflow">
-      <div class="shell">
-        <div class="section-head center" data-reveal>
-          <p class="eyebrow">How it works</p>
-          <h2>Scan. Understand. Preview. Repair.</h2>
-          <p>One loop, all inside the Editor. Nothing in your project changes until you apply a plan you have reviewed.</p>
-        </div>
-
-        <div class="workflow" data-tabs data-reveal>
-          <div class="workflow-tabs" role="tablist" aria-label="Workflow steps">
-            <button class="workflow-tab" type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="true"><span class="step-num">01</span><span class="step-name">Scan</span></button>
-            <button class="workflow-tab" type="button" role="tab" id="tab-understand" aria-controls="panel-understand" aria-selected="false" tabindex="-1"><span class="step-num">02</span><span class="step-name">Understand</span></button>
-            <button class="workflow-tab" type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1"><span class="step-num">03</span><span class="step-name">Preview</span></button>
-            <button class="workflow-tab" type="button" role="tab" id="tab-repair" aria-controls="panel-repair" aria-selected="false" tabindex="-1"><span class="step-num">04</span><span class="step-name">Repair</span></button>
-          </div>
-
-          <div class="card workflow-panel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan">
-            <div class="workflow-copy">
-              <h3>Every override, with its owner.</h3>
-              <p>Select a prefab asset, a variant, a scene instance or the open Prefab Mode stage and click <b>Scan</b>. Or right-click a GameObject and choose <b>Diagnose Prefab Overrides</b>.</p>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Source and effective values side by side</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The level that owns every row</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The full variant and nesting topology</li>
-              </ul>
-            </div>
-            <div class="window">
-              <img src="assets/shots/02-follow-every-variant-1920.webp" srcset="assets/shots/02-follow-every-variant-1080.webp 1080w, assets/shots/02-follow-every-variant-1920.webp 1920w" sizes="(min-width: 1248px) 740px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
-                   alt="A scan of the nested prefab case. The topology pane shows the source ancestry from instance to variant to base, and the nested containment.">
-            </div>
-          </div>
-
-          <div class="card workflow-panel" role="tabpanel" id="panel-understand" aria-labelledby="tab-understand">
-            <div class="workflow-copy">
-              <h3>A plain explanation, with the evidence.</h3>
-              <p>Built-in rules explain what is wrong and why: overrides that do nothing, local values that hide their source, components a sibling still needs and broken connections.</p>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Redundant overrides you can remove safely</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Masking overrides that hide their source</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Policy, budget and intent checks for teams</li>
-              </ul>
-            </div>
-            <div class="window">
-              <img src="assets/shots/03-find-redundant-overrides-1920.webp" srcset="assets/shots/03-find-redundant-overrides-1080.webp 1080w, assets/shots/03-find-redundant-overrides-1920.webp 1920w" sizes="(min-width: 1248px) 740px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
-                   alt="The Findings pane reporting POD001, a redundant property override, with the evidence text.">
-            </div>
-          </div>
-
-          <div class="card workflow-panel" role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
-            <div class="workflow-copy">
-              <h3>See what a change reaches, first.</h3>
-              <p>Before you apply, revert or move a value, <b>Impact preview</b> forecasts which prefabs and scene instances it reaches. Preview only: nothing is changed.</p>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dependent prefabs and scene instances</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instances outside the scope you chose</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Coverage that says when a forecast is partial</li>
-              </ul>
-            </div>
-            <div class="window">
-              <img src="assets/shots/04-preview-impact-1920.webp" srcset="assets/shots/04-preview-impact-1080.webp 1080w, assets/shots/04-preview-impact-1920.webp 1920w" sizes="(min-width: 1248px) 740px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
-                   alt="The Impact Preview window forecasting a change to size.x: broad impact, dependent prefabs, scene instances and instances outside the chosen scope.">
-            </div>
-          </div>
-
-          <div class="card workflow-panel" role="tabpanel" id="panel-repair" aria-labelledby="tab-repair">
-            <div class="workflow-copy">
-              <h3>Reviewed, then applied. Undo any time.</h3>
-              <p>Stage the fix, validate it against fresh data, review the before and after values, then apply. Scene changes stay unsaved for you to check.</p>
-              <ul>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Validated against fresh data before it runs</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Undo support and a verification journal</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Out-of-date plans can't be applied</li>
-              </ul>
-            </div>
-            <div class="window">
-              <img src="assets/shots/05-reviewed-repairs-1920.webp" srcset="assets/shots/05-reviewed-repairs-1080.webp 1080w, assets/shots/05-reviewed-repairs-1920.webp 1920w" sizes="(min-width: 1248px) 740px, (min-width: 921px) 60vw, calc(100vw - 32px)" width="1920" height="960" loading="lazy" decoding="async"
-                   alt="The Repair Plan window with the Stage, Validate, Review and Apply steps, a staged cleanup action, and its before and after values and safety checks.">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Findings -->
-    <section class="section" id="findings">
-      <div class="shell">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Findings</p>
-          <h2>15 built-in findings. Each one shows its evidence.</h2>
-          <p>Every finding has a code, a plain explanation and the data behind it, so you can decide what to do. Rule profiles let your team set how serious each one is.</p>
-        </div>
-        <div class="findings">
-          <article class="card finding-group" style="--dot: var(--amber)" data-reveal>
-            <h3><i aria-hidden="true"></i>Values</h3>
-            <ul class="finding-list">
-              <li><span class="codes"><span class="chip">POD001</span><span class="chip">POD002</span></span>Redundant override that matches its source</li>
-              <li><span class="codes"><span class="chip">POD003</span></span>Masking override that hides a different source value</li>
-              <li><span class="codes"><span class="chip">POD013</span></span>Property path that no longer resolves</li>
-            </ul>
-          </article>
-          <article class="card finding-group" style="--dot: var(--red)" data-reveal="60">
-            <h3><i aria-hidden="true"></i>Structure</h3>
-            <ul class="finding-list">
-              <li><span class="codes"><span class="chip">POD005</span></span>Removed component that a sibling still requires</li>
-              <li><span class="codes"><span class="chip">POD008</span></span>Nesting depth or structural policy exceeded</li>
-              <li><span class="codes"><span class="chip">POD009</span></span>Missing prefab source or broken connection</li>
-              <li><span class="codes"><span class="chip">POD010</span></span>Read-only owner, such as a package or model asset</li>
-            </ul>
-          </article>
-          <article class="card finding-group" style="--dot: var(--blue)" data-reveal="120">
-            <h3><i aria-hidden="true"></i>Scope</h3>
-            <ul class="finding-list">
-              <li><span class="codes"><span class="chip">POD006</span><span class="chip">POD007</span></span>Same added component or value repeated across instances</li>
-              <li><span class="codes"><span class="chip">POD012</span></span>An Apply that would also change out-of-scope instances</li>
-            </ul>
-          </article>
-          <article class="card finding-group" style="--dot: var(--violet)" data-reveal="180">
-            <h3><i aria-hidden="true"></i>Team policy</h3>
-            <ul class="finding-list">
-              <li><span class="codes"><span class="chip">POD004</span></span>Override breaks the allowed ownership policy</li>
-              <li><span class="codes"><span class="chip">POD011</span></span>Override conflicts with its intent note</li>
-              <li><span class="codes"><span class="chip">POD014</span></span>Override budget exceeded</li>
-              <li><span class="codes"><span class="chip">POD015</span></span>Override has no reviewed intent</li>
-            </ul>
-          </article>
-        </div>
-        <p style="margin-top: 28px"><a class="text-link" href="docs.html#findings">Full findings reference</a></p>
-      </div>
-    </section>
-
-    <!-- Repairs -->
-    <section class="section" id="repairs">
-      <div class="shell split">
-        <div data-reveal>
-          <p class="eyebrow">Reviewed repairs</p>
-          <h2>Fix it properly. Undo it if you change your mind.</h2>
-          <p>Repairs never run straight from a click. Every one goes through the same four steps, and unsupported cases are refused with an explanation instead of guessed.</p>
-          <ol class="pipeline">
-            <li><div><h4>Stage</h4><p>Pick a repair in the details pane. Staging changes nothing.</p></div></li>
-            <li><div><h4>Validate</h4><p>The plan is checked against fresh data and its impact is forecast.</p></div></li>
-            <li><div><h4>Review</h4><p>Check the before and after values and the impact, then confirm.</p></div></li>
-            <li><div><h4>Apply</h4><p>Applied with Undo support, rescanned and verified. Scenes stay unsaved for you.</p></div></li>
-          </ol>
-        </div>
-        <div class="card" data-reveal="100">
-          <div class="repair-card-head"><span>Supported repairs</span><span class="tag tag-blue">Undo with Ctrl+Z</span></div>
-          <ul class="repair-list">
-            <li>
-              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg></span>
-              <div>Remove redundant overrides<span>Clean up overrides that match their source</span></div>
-            </li>
-            <li>
-              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-              <div>Revert<span>A property, a component or a whole object</span></div>
-            </li>
-            <li>
-              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
-              <div>Apply to the right level<span>The immediate source or a further ancestor</span></div>
-            </li>
-            <li>
-              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
-              <div>Move along the variant chain<span>Move an override up or down a level</span></div>
-            </li>
-            <li>
-              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
-              <div>Create a variant<span>Turn repeated overrides into a new prefab variant</span></div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Teams -->
-    <section class="section" id="teams">
-      <div class="shell">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">For teams and build servers</p>
-          <h2>Agree on the rules. Let the build check them.</h2>
-          <p>Audit the whole project, decide what counts as a problem, and catch new ones before they reach a player build.</p>
-        </div>
-        <div class="bento">
-          <article class="card bento-card span-4" data-reveal>
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <h3>Project Audit</h3>
-            <p>Scan a selection, the Prefab Mode stage, open scenes, folders, every prefab or the whole project. Results are cached, so later scans only re-read what changed. Closed scenes are read only when you turn that on.</p>
-            <div class="shot">
-              <img src="assets/shots/07-project-audit-1080.webp" srcset="assets/shots/07-project-audit-1080.webp 1080w, assets/shots/07-project-audit-1920.webp 1920w" sizes="(min-width: 1248px) 790px, (min-width: 641px) 66vw, 100vw" width="1080" height="540" loading="lazy" decoding="async"
-                   alt="The Project Audit window listing scanned assets and their findings, with a coverage summary.">
-            </div>
-          </article>
-          <article class="card bento-card span-2" data-reveal="80">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Build Guard</h3>
-            <p>Warn about or block a player build when the audit finds problems. It audits prefabs and saved scenes before each build and writes a report.</p>
-            <p>It never saves scenes or applies repairs, and it stays off until you turn it on.</p>
-            <dl class="mini-panel">
-              <div><dt>Default</dt><dd><span class="tag tag-source">Off</span></dd></div>
-              <div><dt>Modes</dt><dd>Warn or block</dd></div>
-              <div><dt>Fails on</dt><dd>Your chosen severity</dd></div>
-              <div><dt>Report</dt><dd>.json · .csv · .xml</dd></div>
-            </dl>
-          </article>
-          <article class="card bento-card span-3" data-reveal>
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span>
-            <h3>Rules and intent</h3>
-            <p>Rule profiles set severities, allowed owners, nesting depth and override budgets, and you can assign them per folder. Intent notes mark an override as intentional, temporary or local to a scene, so reviewed overrides stop showing up as problems.</p>
-            <div class="shot">
-              <img src="assets/shots/08-rules-and-build-guard-1080.webp" srcset="assets/shots/08-rules-and-build-guard-1080.webp 1080w, assets/shots/08-rules-and-build-guard-1920.webp 1920w" sizes="(min-width: 1248px) 590px, (min-width: 641px) 50vw, 100vw" width="1080" height="540" loading="lazy" decoding="async"
-                   alt="The Rules and Intent window with project rules, an override intent annotation and a suppression form.">
-            </div>
-          </article>
-          <article class="card bento-card span-3" data-reveal="80">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
-            <h3>Run it in CI</h3>
-            <p>Audit every commit from your build server. Clear exit codes tell CI whether to pass. The command line never applies repairs.</p>
-            <div class="terminal">
-              <div class="terminal-bar">
-                <span>Build server</span>
-                <button class="copy-btn" type="button" data-copy="ci-cmd" data-copy-text="Unity -batchmode -quit -projectPath &lt;project&gt; -executeMethod RoarDevTools.PrefabOverrideDoctor.Cli.RunAudit -podReport Results/prefab-overrides.json -podFailOn Error">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>
-                </button>
+          <div class="menu-fit" data-fit="540" aria-hidden="true">
+            <div class="mm">
+              <div class="mm-title"><span class="window-dots"><i></i><i></i><i></i></span><span>Unity Editor</span></div>
+              <div class="mm-bar">
+                <div>File</div>
+                <div>Edit</div>
+                <div>Assets</div>
+                <div class="mm-open">Tools
+                  <div class="mm-panel mm-p1">
+                    <div class="mm-item is-hot">RoarDevTools<i class="chev"></i>
+                      <div class="mm-panel mm-p2">
+                        <div class="mm-item is-hot"><img src="/tools/prefab-override-doctor/media/icon-160.webp" alt="" width="18" height="18">Prefab Override Doctor<i class="chev"></i></div>
+                        <div class="mm-item is-soon"><span class="mm-ghost"></span>Next tool<span class="tag tag-muted">In development</span></div>
+                      </div>
+                    </div>
+                    <div class="mm-sep"></div>
+                    <div class="mm-item is-skel"><i style="width: 78%"></i></div>
+                    <div class="mm-item is-skel"><i style="width: 58%"></i></div>
+                    <div class="mm-item is-skel"><i style="width: 66%"></i></div>
+                  </div>
+                </div>
+                <div>Window</div>
+                <div>Help</div>
               </div>
-<pre id="ci-cmd"><code><span class="t-cmd">Unity</span> <span class="t-flag">-batchmode -quit -projectPath</span> <span class="t-val">&lt;project&gt;</span>
-  <span class="t-flag">-executeMethod</span> RoarDevTools.PrefabOverrideDoctor.Cli.RunAudit
-  <span class="t-flag">-podReport</span> <span class="t-val">Results/prefab-overrides.json</span>
-  <span class="t-flag">-podFailOn</span> <span class="t-val">Error</span></code></pre>
+              <div class="mm-body">
+                <div class="mm-pane"><i style="width: 70%"></i><i style="width: 52%; margin-left: 12px"></i><i style="width: 60%; margin-left: 12px"></i><i style="width: 44%"></i><i style="width: 64%"></i><i style="width: 50%; margin-left: 12px"></i></div>
+                <div class="mm-scene"></div>
+                <div class="mm-pane"><i style="width: 56%"></i><i style="width: 84%"></i><i style="width: 70%"></i><i style="width: 78%"></i><i style="width: 46%"></i><i style="width: 80%"></i><i style="width: 62%"></i></div>
+              </div>
+              <div class="mm-win theme-pod">
+                <div class="mm-win-bar"><img src="/tools/prefab-override-doctor/media/icon-160.webp" alt="" width="16" height="16">Prefab Override Doctor<span class="mm-scan">Scan</span></div>
+                <div class="mm-win-body">
+                  <div class="mm-row"><span class="mm-dot is-g"></span>Base.prefab<b>2</b><span class="tag tag-good">Source</span></div>
+                  <div class="mm-row"><span class="mm-dot is-a"></span>Variant.prefab<b>3</b><span class="tag tag-warn">Override</span></div>
+                  <div class="mm-row is-sel"><span class="mm-dot is-a"></span>Demo.unity › Variant<b>5</b><span class="tag tag-warn">Override</span></div>
+                </div>
+              </div>
             </div>
-            <ul class="exit-codes">
-              <li><code>0</code><span>Passed: nothing at or above the threshold</span></li>
-              <li><code>1</code><span>Failed: findings at or above the threshold</span></li>
-              <li><code>2</code><span>Configuration or report output error</span></li>
-              <li><code>3</code><span>Scan incomplete or failed</span></li>
-              <li><code>4</code><span>Unsupported environment</span></li>
+          </div>
+          <p class="mm-caption">Every tool lives in one place: <code>Tools › RoarDevTools</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured tool -->
+    <section class="section theme-pod" id="featured" aria-labelledby="featured-title">
+      <div class="shell">
+        <article class="card feature" data-reveal>
+          <div class="feature-copy">
+            <div class="product-chip">
+              <img src="/tools/prefab-override-doctor/media/icon-160.webp" alt="" width="48" height="48" loading="lazy">
+              <span><b>Prefab Override Doctor</b><span>Featured tool · Coming soon to the Asset Store</span></span>
+            </div>
+            <h2 id="featured-title">Why is this value <span class="hero-five">5</span>?</h2>
+            <p>See who owns every prefab override, why it is there and what a change will break. Then fix it with a reviewed repair you can undo.</p>
+            <ul class="ticks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Value provenance through variants, nesting and scenes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>15 built-in findings, each with its evidence</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Impact preview before every change</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Project audit, team rules and CI exit codes</li>
             </ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="/tools/prefab-override-doctor/">Explore Prefab Override Doctor</a>
+              <a class="btn btn-ghost" href="/tools/prefab-override-doctor/#demo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                Watch the demo
+              </a>
+            </div>
+          </div>
+          <div class="feature-media">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">Prefab Override Doctor · Unity Editor</span></div>
+              <img src="/tools/prefab-override-doctor/media/shots/01-who-owns-this-value-1080.webp"
+                   srcset="/tools/prefab-override-doctor/media/shots/01-who-owns-this-value-1080.webp 1080w, /tools/prefab-override-doctor/media/shots/01-who-owns-this-value-1920.webp 1920w"
+                   sizes="(min-width: 1081px) 640px, 100vw" width="1080" height="540" loading="lazy" decoding="async"
+                   alt="The Prefab Override Doctor window showing a masking override, its POD003 finding and the value provenance from base prefab to scene instance.">
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The toolbox</p>
+          <h2>One publisher. A growing set of tools.</h2>
+          <p>Each tool solves one hard Unity problem properly, follows the same standards and comes with full documentation.</p>
+        </div>
+        <div class="tool-grid">
+          <!-- Tool card: copy this block for each new tool and change its theme class, links and media. -->
+          <article class="card tool-card theme-pod" data-reveal>
+            <a class="tool-card-media" href="/tools/prefab-override-doctor/" tabindex="-1" aria-hidden="true">
+              <img src="/tools/prefab-override-doctor/media/shots/01-who-owns-this-value-1080.webp" alt="" width="1080" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="tool-card-body">
+              <div class="tool-card-head">
+                <img src="/tools/prefab-override-doctor/media/icon-160.webp" alt="" width="44" height="44" loading="lazy">
+                <div><h3><a href="/tools/prefab-override-doctor/">Prefab Override Doctor</a></h3><span class="tool-cat">Prefabs · Diagnostics and repair</span></div>
+                <span class="tag tag-accent">Coming soon</span>
+              </div>
+              <p>See who owns every prefab override, why it is there and what a change will break, then fix it with a reviewed repair you can undo.</p>
+              <ul class="tool-facts"><li>Unity 2022.3+ and Unity 6</li><li>Editor-only</li><li>CI ready</li></ul>
+              <div class="tool-links">
+                <a class="btn btn-primary btn-sm" href="/tools/prefab-override-doctor/">Overview</a>
+                <a class="btn btn-ghost btn-sm" href="/tools/prefab-override-doctor/docs/">Documentation</a>
+              </div>
+            </div>
           </article>
-          <article class="card bento-card" data-reveal>
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg></span>
-            <h3>Reports</h3>
-            <p>Export any audit as JSON, CSV or JUnit XML for your dashboards and build tools.</p>
-          </article>
-          <article class="card bento-card" data-reveal="60">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Suppressions</h3>
-            <p>Silence a specific finding when it is expected. The reason stays in the report, so nothing disappears quietly.</p>
-          </article>
-          <article class="card bento-card" data-reveal="120">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
-            <h3>Custom rules</h3>
-            <p>Add your own Editor-only checks. A working example rule is included to start from.</p>
+
+          <article class="card tool-card is-placeholder" data-reveal="80">
+            <div class="placeholder-art" aria-hidden="true"><span>+</span></div>
+            <div class="tool-card-body">
+              <div class="tool-card-head">
+                <div><h3>Next tool</h3><span class="tool-cat">In development</span></div>
+                <span class="tag tag-muted">Soon</span>
+              </div>
+              <p>More tools are on the way. Have a Unity workflow that wastes your time? Tell us. It might become one.</p>
+              <div class="tool-links">
+                <a class="btn btn-ghost btn-sm" href="mailto:roardevtools@gmail.com?subject=Tool%20idea">Suggest a tool</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Principles -->
-    <section class="section" id="trust">
+    <!-- Standards -->
+    <section class="section" id="standards">
       <div class="shell">
         <div class="section-head center" data-reveal>
-          <p class="eyebrow">Safe by design</p>
-          <h2>Read-only until you say so.</h2>
-          <p>Prefab Override Doctor works on your project's most fragile data, so it is careful with it.</p>
+          <p class="eyebrow">Our standards</p>
+          <h2>What every ROAR tool promises.</h2>
+          <p>Different problems, same rules. These are the things we won't compromise on.</p>
         </div>
         <div class="principles">
           <article class="card principle" data-reveal>
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <h3>Scans change nothing</h3>
-            <p>Scanning, auditing, impact preview and CI are read-only. Only <b>Apply reviewed plan</b> writes, and scene changes stay unsaved for you.</p>
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>
+            <h3>Lives in the Editor</h3>
+            <p>Our tools are Editor extensions. No runtime code, and nothing is added to your player builds.</p>
           </article>
           <article class="card principle" data-reveal="60">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
-            <h3>Every repair can be undone</h3>
-            <p>Repairs run with Undo support and a verification journal. If anything changed since you validated, Apply stays disabled.</p>
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <h3>Shows its evidence</h3>
+            <p>Every result explains why. When a tool can't be sure, it says so instead of guessing.</p>
           </article>
           <article class="card principle" data-reveal="120">
-            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>
-            <h3>Editor-only</h3>
-            <p>No runtime code and no package dependencies. Nothing is added to your player builds.</p>
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+            <h3>No surprise changes</h3>
+            <p>Changes are previewed and reviewed before they happen, and they can be undone.</p>
           </article>
           <article class="card principle" data-reveal="180">
             <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-            <h3>Your data stays put</h3>
-            <p>No account, no telemetry and no internet connection. Settings and cache live in your project folders.</p>
+            <h3>Private by default</h3>
+            <p>No accounts, no telemetry and no internet connection needed. Your project stays on your machine.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Demo video -->
-    <section class="section" id="demo">
-      <div class="shell">
-        <div class="section-head center" data-reveal>
-          <p class="eyebrow">Demo</p>
-          <h2>See it in 82 seconds.</h2>
-          <p>Real captures of the tool on the included sample: a masking override found, explained, previewed, repaired and undone.</p>
-        </div>
-        <div class="video-frame" data-reveal>
-          <video controls preload="none" playsinline poster="assets/video/poster-1280.webp" width="1920" height="1080" aria-label="Prefab Override Doctor demo video">
-            <source src="assets/video/prefab-override-doctor-demo-1080.mp4" type="video/mp4">
-            <p>Your browser can't play this video. <a class="text-link" href="assets/video/prefab-override-doctor-demo-1080.mp4">Download the demo (MP4)</a></p>
-          </video>
-        </div>
-        <div class="video-facts">
-          <span>82 seconds</span>
-          <span>Every step is captioned on screen</span>
-          <span>Recorded in Unity 6</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sample -->
-    <section class="section" id="sample">
+    <!-- Support promise -->
+    <section class="section" id="support">
       <div class="shell split">
         <div data-reveal>
-          <p class="eyebrow">Included sample</p>
-          <h2>Try it in two minutes.</h2>
-          <p>The included sample builds a small prefab family with seven real override cases. Click a case, click Scan and see the answer.</p>
-          <p class="menu-path">Tools <span class="sep">›</span> RoarDevTools <span class="sep">›</span> Prefab Override Doctor <span class="sep">›</span> Sample Walkthrough</p>
-          <p>Choose <b>Create fresh isolated sample copy</b>. It creates its own folder with a base prefab, a variant, a nested prefab and a demo scene. Your own scenes are not saved or closed.</p>
-          <a class="text-link" href="docs.html#quick-start">Follow the quick start</a>
+          <p class="eyebrow">Documentation and support</p>
+          <h2>Help is part of the product.</h2>
+          <p>Every tool ships with a quick start, a full reference and honest notes on what it does and doesn't support. If you get stuck, you can email us directly.</p>
+          <div class="actions spaced">
+            <a class="btn btn-primary" href="/docs/">Browse the documentation</a>
+            <a class="btn btn-ghost" href="/support.html">Get support</a>
+          </div>
         </div>
-        <ol class="cases" data-reveal="100">
-          <li class="case"><span class="case-num">1</span><div><h3>Base prefab</h3><p>The plain base prefab. Its BoxCollider size is 2.</p></div></li>
-          <li class="case"><span class="case-num">2</span><div><h3>Variant</h3><p>The variant sets <code>size.x</code> to 3 over its base value of 2.</p></div></li>
-          <li class="case"><span class="case-num">3</span><div><h3>Nested prefab</h3><p>What a prefab is made from, and what it contains.</p></div></li>
-          <li class="case"><span class="case-num">4</span><div><h3>Scene instance override</h3><p>A change that lives only in the scene, not the asset.</p></div></li>
-          <li class="case"><span class="case-num">5</span><div><h3>Redundant override</h3><p>Matches its source, so POD001 says it can go.</p></div></li>
-          <li class="case is-start"><span class="case-num">6</span><div><h3>Masking override <span class="tag tag-override">Start here</span></h3><p>A local 5 hides the source 3. POD003 explains it.</p></div></li>
-          <li class="case"><span class="case-num">7</span><div><h3>Repeated override</h3><p>Three instances set the same value. POD007 suggests a new variant.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Requirements -->
-    <section class="section" id="requirements">
-      <div class="shell">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Requirements</p>
-          <h2>Small footprint. No surprises.</h2>
+        <div class="info-list" data-reveal="100">
+          <article class="card info-item">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+            <div><h3>Complete documentation</h3><p>Quick starts, references, FAQs and troubleshooting for every tool.</p></div>
+          </article>
+          <article class="card info-item">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><h3>Tested, and honest about it</h3><p>Each tool lists the Unity versions it was tested on, and what hasn't been tested yet.</p></div>
+          </article>
+          <article class="card info-item">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <div><h3>Direct email support</h3><p>Write to the people who build the tools, not a ticket queue.</p></div>
+          </article>
         </div>
-        <dl class="card specs" data-reveal>
-          <div class="spec"><dt>Unity version</dt><dd>2022.3.62f3 or newer, including Unity 6<small>Tested on 2022.3.62f3, 6000.0.74f1 and 6000.3.23f1</small></dd></div>
-          <div class="spec"><dt>Editor platform</dt><dd>Windows Editor<small>macOS and Linux Editors have not been tested yet</small></dd></div>
-          <div class="spec"><dt>Render pipelines</dt><dd>Built-in and URP<small>HDRP has not been tested yet</small></dd></div>
-          <div class="spec"><dt>Dependencies</dt><dd>None<small>No packages, no account, no internet connection</small></dd></div>
-          <div class="spec"><dt>Footprint</dt><dd>Editor-only<small>Nothing is added to your player builds</small></dd></div>
-          <div class="spec"><dt>Availability</dt><dd>Coming soon<small>On the Unity Asset Store</small></dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="shell-narrow">
-        <div class="section-head center" data-reveal>
-          <p class="eyebrow">FAQ</p>
-          <h2>Questions, answered.</h2>
-        </div>
-        <div class="faq" data-reveal>
-          <details>
-            <summary>Does scanning change my prefabs?</summary>
-            <div><p>No. Scanning, auditing, impact preview and the CI audit are read-only. Only <b>Apply reviewed plan</b> changes anything, and scene changes stay unsaved for you to review.</p></div>
-          </details>
-          <details>
-            <summary>Will it add anything to my builds?</summary>
-            <div><p>No. The tool is Editor-only and nothing is added to your player builds. The optional Build Guard runs an audit before a build, and it is off until you turn it on.</p></div>
-          </details>
-          <details>
-            <summary>Can I run it on a build server?</summary>
-            <div><p>Yes. Run the audit in batch mode with <code>-podReport</code> and <code>-podFailOn</code>, and use the exit code to pass or fail the build. Reports can be JSON, CSV or JUnit XML. The command line never applies repairs.</p></div>
-          </details>
-          <details>
-            <summary>Why can't I repair an override in a package or model asset?</summary>
-            <div><p>Those assets are read-only in Unity. They are reported as <b>POD010</b>, and you can inspect them but not repair them.</p></div>
-          </details>
-          <details>
-            <summary>What hasn't been tested yet?</summary>
-            <div><p>HDRP, macOS, Linux and the Light Editor theme. Some cases are refused rather than guessed, such as ambiguous object identities, managed-reference graphs and some object-reference changes. The tool tells you why.</p></div>
-          </details>
-          <details>
-            <summary>Does it send any data anywhere?</summary>
-            <div><p>No. There is no account and no telemetry, and nothing needs an internet connection. Exported reports can contain project paths and values, so review them before you share them.</p></div>
-          </details>
-        </div>
-        <p style="margin-top: 26px; text-align: center"><a class="text-link" href="docs.html#faq">More in the troubleshooting guide</a></p>
       </div>
     </section>
 
     <!-- CTA -->
     <section class="section cta-section">
       <div class="shell">
-        <div class="cta-band" data-reveal>
-          <img src="assets/brand/pod-icon-160.webp" alt="" width="84" height="84" loading="lazy">
+        <div class="cta-band no-media" data-reveal>
           <div>
-            <h2>Now you know why it's 5.</h2>
-            <p>Prefab Override Doctor is coming soon to the Unity Asset Store. Questions before then? Get in touch.</p>
+            <h2>Got a Unity problem worth a tool?</h2>
+            <p>Tell us what slows you down in the Editor. The best ideas become the next ROAR tool.</p>
           </div>
           <div class="actions">
-            <a class="btn btn-primary" href="docs.html">Read the documentation</a>
-            <a class="btn btn-ghost" href="support.html">Contact us</a>
+            <a class="btn btn-primary" href="mailto:roardevtools@gmail.com?subject=Tool%20idea">Suggest a tool</a>
+            <a class="btn btn-ghost" href="/tools/">See the tools</a>
           </div>
         </div>
       </div>
@@ -599,36 +302,34 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="ROAR DEV TOOLS home">
-          <img src="assets/brand/roar-mark-96.png" alt="" width="34" height="34" loading="lazy">
+        <a class="brand" href="/" aria-label="ROAR DEV TOOLS home">
+          <img src="/assets/brand/roar-mark-96.png" alt="" width="34" height="34" loading="lazy">
           <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
         </a>
-        <p>Independent Unity Editor tools. Makers of Prefab Override Doctor.</p>
+        <p>Independent Unity Editor tools that explain what they find and never change your project behind your back.</p>
+        <a class="footer-email" href="mailto:roardevtools@gmail.com">roardevtools@gmail.com</a>
       </div>
       <div class="footer-col">
-        <h4>Product</h4>
+        <h4>Tools</h4>
         <ul>
-          <li><a href="index.html#workflow">Features</a></li>
-          <li><a href="index.html#demo">Demo video</a></li>
-          <li><a href="index.html#requirements">Requirements</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="/tools/prefab-override-doctor/">Prefab Override Doctor</a></li>
+          <li><a href="/tools/">All tools</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Documentation</h4>
+        <h4>Resources</h4>
         <ul>
-          <li><a href="docs.html#quick-start">Quick start</a></li>
-          <li><a href="docs.html#findings">Findings reference</a></li>
-          <li><a href="docs.html#ci">CI and batch mode</a></li>
-          <li><a href="docs.html#faq">Troubleshooting</a></li>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/support.html#ideas">Suggest a tool</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="support.html">Support</a></li>
-          <li><a href="support.html#about">About us</a></li>
-          <li><a href="mailto:roardevtools@gmail.com">roardevtools@gmail.com</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/support.html#contact">Contact</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
         </ul>
       </div>
     </div>

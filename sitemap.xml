@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://roardevtools-lab.github.io/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://roardevtools-lab.github.io/docs.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/tools/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/tools/prefab-override-doctor/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/tools/prefab-override-doctor/docs/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/docs/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://roardevtools-lab.github.io/support.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/about.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://roardevtools-lab.github.io/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools | ROAR DEV TOOLS</title>
+  <meta name="description" content="Focused Unity Editor extensions from ROAR DEV TOOLS. Each one solves one hard problem properly, with full documentation and direct support.">
+  <link rel="canonical" href="https://roardevtools-lab.github.io/tools/">
+  <meta name="theme-color" content="#06070b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROAR DEV TOOLS">
+  <meta property="og:title" content="Tools | ROAR DEV TOOLS">
+  <meta property="og:description" content="Focused Unity Editor extensions. Each one solves one hard problem properly.">
+  <meta property="og:url" content="https://roardevtools-lab.github.io/tools/">
+  <meta property="og:image" content="https://roardevtools-lab.github.io/assets/social/og-1200x630.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/brand/roar-mark-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/brand/roar-mark-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/roar-mark-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="ROAR DEV TOOLS home">
+        <img src="/assets/brand/roar-mark-96.png" alt="" width="34" height="34">
+        <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/about.html">About</a>
+        <a class="btn btn-primary btn-sm" href="/support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Tools</p>
+        <h1>The toolbox.</h1>
+        <p class="lede">Focused extensions for the Unity Editor. Each one solves one hard problem properly, explains what it finds and keeps your project on your machine.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="tool-grid wide">
+          <!-- Tool card: copy this block for each new tool and change its theme class, links and media. -->
+          <article class="card tool-card theme-pod" data-reveal>
+            <a class="tool-card-media" href="/tools/prefab-override-doctor/" tabindex="-1" aria-hidden="true">
+              <img src="/tools/prefab-override-doctor/media/shots/01-who-owns-this-value-1080.webp" alt="" width="1080" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="tool-card-body">
+              <div class="tool-card-head">
+                <img src="/tools/prefab-override-doctor/media/icon-160.webp" alt="" width="44" height="44">
+                <div><h2 class="h3-size"><a href="/tools/prefab-override-doctor/">Prefab Override Doctor</a></h2><span class="tool-cat">Prefabs · Diagnostics and repair</span></div>
+                <span class="tag tag-accent">Coming soon</span>
+              </div>
+              <p>See who owns every prefab override, why it is there and what a change will break, then fix it with a reviewed repair you can undo. Includes a project audit, team rules, a build guard and a CI command line.</p>
+              <ul class="tool-facts"><li>Unity 2022.3+ and Unity 6</li><li>Editor-only</li><li>15 findings</li><li>CI ready</li></ul>
+              <div class="tool-links">
+                <a class="btn btn-primary btn-sm" href="/tools/prefab-override-doctor/">Overview</a>
+                <a class="btn btn-ghost btn-sm" href="/tools/prefab-override-doctor/docs/">Documentation</a>
+                <a class="btn btn-ghost btn-sm" href="/tools/prefab-override-doctor/#demo">Watch the demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card tool-card is-placeholder" data-reveal="80">
+            <div class="placeholder-art" aria-hidden="true"><span>+</span></div>
+            <div class="tool-card-body">
+              <div class="tool-card-head">
+                <div><h2 class="h3-size">Next tool</h2><span class="tool-cat">In development</span></div>
+                <span class="tag tag-muted">Soon</span>
+              </div>
+              <p>More tools are on the way. Have a Unity workflow that wastes your time? Tell us. It might become one.</p>
+              <div class="tool-links">
+                <a class="btn btn-ghost btn-sm" href="mailto:roardevtools@gmail.com?subject=Tool%20idea">Suggest a tool</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">In every tool</p>
+          <h2>Same standards, every time.</h2>
+        </div>
+        <div class="principles">
+          <article class="card principle" data-reveal>
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>
+            <h3>Lives in the Editor</h3>
+            <p>No runtime code, and nothing is added to your player builds.</p>
+          </article>
+          <article class="card principle" data-reveal="60">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <h3>Shows its evidence</h3>
+            <p>Every result explains why. Uncertain results say so.</p>
+          </article>
+          <article class="card principle" data-reveal="120">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+            <h3>No surprise changes</h3>
+            <p>Changes are previewed, reviewed and undoable.</p>
+          </article>
+          <article class="card principle" data-reveal="180">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <h3>Private by default</h3>
+            <p>No accounts, no telemetry, no internet connection needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="shell">
+        <div class="cta-band no-media" data-reveal>
+          <div>
+            <h2>Want a say in what we build next?</h2>
+            <p>Tell us which part of Unity costs you the most time. The best ideas become tools.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:roardevtools@gmail.com?subject=Tool%20idea">Suggest a tool</a>
+            <a class="btn btn-ghost" href="/about.html">About us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="ROAR DEV TOOLS home">
+          <img src="/assets/brand/roar-mark-96.png" alt="" width="34" height="34" loading="lazy">
+          <span class="brand-name">ROAR <span>DEV TOOLS</span></span>
+        </a>
+        <p>Independent Unity Editor tools that explain what they find and never change your project behind your back.</p>
+        <a class="footer-email" href="mailto:roardevtools@gmail.com">roardevtools@gmail.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/prefab-override-doctor/">Prefab Override Doctor</a></li>
+          <li><a href="/tools/">All tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/support.html#ideas">Suggest a tool</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/support.html#contact">Contact</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="shell legal">
+      <span>© 2026 ROAR DEV TOOLS</span>
+      <span>Unity is a trademark or registered trademark of Unity Technologies. Not affiliated with or endorsed by Unity Technologies.</span>
+    </div>
+  </footer>
+</body>
+</html>

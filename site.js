@@ -47,6 +47,17 @@
     }
   }
 
+  /* Scale fixed-size illustrations down to fit their column */
+  each("[data-fit]", function (wrap) {
+    var natural = parseFloat(wrap.getAttribute("data-fit")) || 1;
+    var fit = function () {
+      wrap.style.setProperty("--fit", String(Math.min(1, wrap.clientWidth / natural)));
+    };
+    fit();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(wrap);
+    else window.addEventListener("resize", fit);
+  });
+
   /* Tabs (the workflow showcase) */
   each("[data-tabs]", function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
